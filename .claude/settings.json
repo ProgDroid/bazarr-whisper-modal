@@ -11,5 +11,11 @@
         "matcher": ""
       }
     ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(ruff check .)",
+      "Bash(ruff format --check .)"
+    ]
   }
 }
