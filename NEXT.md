@@ -17,9 +17,8 @@ The first request after a deploy is slow while the model downloads.
 
 ## Try this
 With Bazarr v1.6.0 or later, download one Whisper subtitle by hand for something short with speech.
-The shim log should show exactly one `POST /asr`. If so, close bazarrwhispermodal-lkh.
-
-Pull the rebuilt shim image when convenient. It behaves the same as the old one.
+The shim log should show exactly one `POST /asr`. This is also the first real test of the shim with
+Bazarr v1.6.3.
 
 ## Things you might notice
 The shim ignores Bazarr's "Pass video name to Whisper" setting. A clip with no speech gives an empty
@@ -34,8 +33,8 @@ Nothing beyond the Modal token in the gitignored `.env`.
 
 ## Known rough edges
 - Bazarr before v1.6.0 can send the same film twice, which pays for the GPU twice. The cause is in
-  Bazarr's job queue, not the shim; the fix is not yet confirmed with a real download
-  (bazarrwhispermodal-lkh).
+  Bazarr's job queue, not the shim. bazarrwhispermodal-lkh is closed because v1.6.0 rejects
+  duplicates, but no real download has confirmed it. Reopen it if it happens again.
 
 ## Feedback log
 _Your answers to the session-start question, dated, newest first._
