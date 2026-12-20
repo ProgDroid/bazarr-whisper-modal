@@ -1,0 +1,5 @@
+# Lint and tests. No Modal account or GPU needed: the tests fake the Modal call.
+-r shim/requirements.txt
+httpx2>=2  # what Starlette's TestClient requires; not a typo for httpx
+pytest>=9
+ruff>=0.14

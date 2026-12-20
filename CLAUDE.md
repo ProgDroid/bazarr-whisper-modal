@@ -60,7 +60,9 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 
 ## Build & Test
 
-- No automated tests yet. Lint: `ruff check .` and `ruff format --check .`
+- Install the dev tools: `pip install -r requirements-dev.txt`
+- Test: `pytest` (no Modal account or GPU needed; the Modal call is faked)
+- Lint: `ruff check .` and `ruff format --check .`
 - Backend smoke test (uses a Modal GPU): `modal run modal_whisper.py`
 - Deploy backend: `modal deploy modal_whisper.py`. CI publishes the shim on a push to main
   touching `shim/`.
