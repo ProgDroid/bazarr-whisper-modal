@@ -16,6 +16,9 @@ Bazarr sends audio to the shim, which compresses it and passes it to Modal, and 
 The first request after a deploy is slow while the model downloads.
 
 ## Try this
+With Bazarr v1.6.0 or later, download one Whisper subtitle by hand for something short with speech.
+The shim log should show exactly one `POST /asr`. If so, close bazarrwhispermodal-lkh.
+
 Pull the rebuilt shim image when convenient. It behaves the same as the old one.
 
 ## Things you might notice
@@ -23,14 +26,15 @@ The shim ignores Bazarr's "Pass video name to Whisper" setting. A clip with no s
 subtitle.
 
 ## Tell me if
-One click in Bazarr starts two Whisper transcriptions again, or the shim container restarts during a
-long film.
+One click in Bazarr still starts two Whisper transcriptions, Whisper stops working with a newer
+Bazarr, or the shim container restarts during a long film.
 
 ## Housekeeping
 Nothing beyond the Modal token in the gitignored `.env`.
 
 ## Known rough edges
-- One manual search made Bazarr send the same film twice, so the GPU time was paid for twice
+- Bazarr before v1.6.0 can send the same film twice, which pays for the GPU twice. The cause is in
+  Bazarr's job queue, not the shim; the fix is not yet confirmed with a real download
   (bazarrwhispermodal-lkh).
 
 ## Feedback log
