@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "bazarrwhispermodal",
+  "project_id": "89d91861-33f1-423a-b486-d7a44424d4be"
+}
