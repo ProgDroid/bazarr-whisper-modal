@@ -59,8 +59,7 @@ async def _upload_to_flac(
     """
     read_total = 0
     carry = b""  # keeps a trailing odd byte so int16 frames stay aligned
-    out = tempfile.TemporaryFile()
-    try:
+    with tempfile.TemporaryFile() as out:
         with sf.SoundFile(
             out,
             mode="w",
@@ -84,8 +83,6 @@ async def _upload_to_flac(
                     snd.write(np.frombuffer(buf, dtype=np.int16, count=aligned // 2))
         out.seek(0)
         return out.read()
-    finally:
-        out.close()
 
 
 @api.get("/")
@@ -115,7 +112,7 @@ async def asr(request: Request, audio_file: UploadFile = File(...)):
 
 
 @api.post("/detect-language")
-async def detect_language(request: Request, audio_file: UploadFile = File(...)):
+async def detect_language(audio_file: UploadFile = File(...)):
     # Language ID only needs the first DETECT_SECONDS, so cap the read there
     # (s16le mono @16 kHz = 2 bytes/sample) — no need to ship a whole 2 h PCM
     # stream just to identify the language. _upload_to_flac streams the capped
